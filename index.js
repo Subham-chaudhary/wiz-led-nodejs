@@ -48,7 +48,9 @@ async function processAudioFile(stream) {
 
 // Improved function name for clarity
 async function controlSmartBulb() {
-  const bulbs = await discover({ addr: "192.168.137.208" }); // Simplified import and removed unnecessary comment
+
+  // Broadcast to all bulbs connected to the network
+  const bulbs = await discover({ addr: "255.255.255.255", port: 38899 }); 
   if (bulbs.length === 0) {
     console.log("No bulbs found!");
     process.exit(1); // Exit the process if no bulbs are found
@@ -102,13 +104,13 @@ async function handleAudioData(data, bulb) {
 
 async function bufferToColor(stream, bufferData) {
   let sumOfSquares = 0;
- const colors = [];
+  const colors = [];
   for (let i = 0; i < bufferData.length; i++) {
     const sample = bufferData.getChannelData(0)[i]; // Using the first channel for simplicity
     sumOfSquares += sample * sample;
-    let _rms= Math.sqrt(sumOfSquares / (i+1));
+    let _rms = Math.sqrt(sumOfSquares / (i + 1));
     colors.push(audioPropertiesToColor(
-      bufferData.sampleRate+(i*1000)%22050,
+      bufferData.sampleRate + (i * 1000) % 22050,
       bufferData.numberOfChannels,
       bufferData.duration,
       _rms

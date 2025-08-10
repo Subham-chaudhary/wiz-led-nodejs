@@ -25,6 +25,24 @@ Before installing, ensure you have Node.js and npm (Node Package Manager) instal
    npm install
    ```
 
+### Optional
+1. Windows
+
+    - Download: Go to the official SourceForge project page or a trusted software download site like Uptodown and download the fmedia executable file (e.g., fmedia-0.29-win-x64.zip).
+    - Extract: Extract the contents of the downloaded ZIP file to a folder of your choice on your computer.
+    - Run: Navigate to the extracted folder and open power shell or command prompt. Paste the following command:
+     ```./fmedia --install```
+   - Note: fmedia is a portable application, meaning it doesn't require a traditional installation process. You can simply run it from the extracted folder. 
+  
+2. macOS
+
+    - Download: Download the fmedia application file (e.g., fmedia.dmg) from a trusted source, such as Uptodown.
+    - Install: Locate the downloaded .dmg file in your Downloads folder and open it to begin the installation. 
+
+3. Linux
+   - You can usually install these using your system's package manager: 
+   - Install Package:  ```sudo apt install fmedia``` 
+
 ## Usage
 
 To start controlling your Wiz bulbs with audio, run the following command in the terminal:
